@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16
+    container_name: vinto_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: vinto
+      POSTGRES_PASSWORD: vinto123
+      POSTGRES_DB: vinto
+    ports:
+      - "15432:5432"
+    volumes:
+      - vinto_data:/var/lib/postgresql/data
+volumes:
+  vinto_data:
